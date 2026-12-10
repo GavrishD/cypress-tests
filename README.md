@@ -5,17 +5,17 @@
 
 A web test automation project developed during the QA Automation course at Hillel IT School.
 
-The project focuses on automated UI and functional testing, reusable test architecture, network interception, test reporting, and Continuous Integration.
-
 The application under test is QAuto — a web application for managing cars and fuel expenses.
+
+The project focuses on UI and functional test automation, reusable test architecture, network interception, test reporting, and Continuous Integration (CI).
 
 ## Tech Stack
 
-- Cypress
+- Cypress (16.1.1)
 - JavaScript (ES6+)
 - Node.js
 - npm
-- Mochawesome
+- Mochawesome (8.1.1)
 - Docker
 - Git & GitHub
 - GitHub Actions
@@ -38,9 +38,9 @@ The application under test is QAuto — a web application for managing cars and 
 ### Garage & Expenses
 
 - User authentication
-- Adding a new car
+- Car creation
 - Car data verification
-- Adding fuel expenses
+- Fuel expense creation
 - Expense data verification
 
 ### API & Network Interception
@@ -53,8 +53,8 @@ The application under test is QAuto — a web application for managing cars and 
 ## Test Automation Architecture
 
 - Page Object Model (POM)
-- Custom commands
-- Reusable test logic
+- Custom commands and reusable test logic
+- Test fixtures
 - Test assertions
 - Separate test specifications
 - Environment-specific configuration
@@ -68,11 +68,11 @@ cypress-tests/
 │   └── workflows/
 ├── cypress/
 │   ├── e2e/
-│   │   ├── api-intercept.cy.js
-│   │   ├── garage-expenses.cy.js
-│   │   ├── header-footer.cy.js
-│   │   └── registration.cy.js
-│   └── pages/
+│   ├── fixtures/
+│   ├── pages/
+│   ├── reports/
+│   │   └── mochawesome/
+│   └── support/
 ├── .gitignore
 ├── cypress.config.js
 ├── cypress.config.qauto.js
@@ -82,12 +82,23 @@ cypress-tests/
 └── README.md
 ```
 
+### Directory Description
+
+| Directory | Description |
+|---|---|
+| `.github/workflows/` | GitHub Actions CI configuration |
+| `cypress/e2e/` | Automated end-to-end test specifications |
+| `cypress/fixtures/` | Test fixture data |
+| `cypress/pages/` | Page Object Model classes |
+| `cypress/reports/mochawesome/` | Automated test reports |
+| `cypress/support/` | Custom commands and shared configuration |
+
 ## Test Environments
 
 The project supports two test environments with separate Cypress configuration files:
 
-- QAuto: https://qauto.forstudy.space
-- QAuto2: https://qauto2.forstudy.space
+- QAuto
+- QAuto2
 
 Environment-specific configurations allow tests to be executed against different application environments.
 
@@ -138,16 +149,9 @@ npx cypress run --config-file cypress.config.qauto.js --browser chrome
 
 ## Test Reporting
 
-Mochawesome is used to generate automated test execution reports.
+Mochawesome is used to generate automated test execution reports, including test results and execution details.
 
-Reporting includes:
-
-- HTML and JSON reports
-- Test execution results
-- Passed and failed test information
-- Test execution duration
-
-Reports are generated in:
+Reports are available in:
 
 ```text
 cypress/reports/mochawesome/
@@ -164,27 +168,15 @@ The CI workflow includes:
 - Test result reporting
 - Uploading test artifacts and screenshots
 
+[View GitHub Actions workflow runs](https://github.com/GavrishD/cypress-tests/actions)
+
 ## Test Execution Results
 
-- Total tests: 22
+- Total automated tests: 22
 - Test specifications: 4
-- Execution environment: GitHub Actions
 - Browser: Chrome Headless
+- CI platform: GitHub Actions
 - Reporting: Mochawesome
-
-## Skills Demonstrated
-
-- UI and functional test automation
-- JavaScript programming
-- Page Object Model (POM)
-- Custom commands and reusable test logic
-- Network interception
-- API response validation
-- Test environment configuration
-- Automated test reporting
-- Docker-based test execution
-- Continuous Integration (CI)
-- Git workflow
 
 ## Related Projects
 
